@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AI Text Summarizer</title>
+    <style>
+        :root {
+            --bg-light: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+            --bg-dark: linear-gradient(135deg, #240b36, #c31432);
+            --card-light: #ffffff;
+            --card-dark: #2e1065;
+            --text-light: #222;
+            --text-dark: #f9fafb;
+            --primary: #9d4edd;
+            --accent: #06b6d4;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-light);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-light);
+            transition: 0.5s;
+        }
+
+        body.dark {
+            background: var(--bg-dark);
+            color: var(--text-dark);
+        }
+
+        .container {
+            background: var(--card-light);
+            padding: 40px 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            width: 420px;
+            text-align: center;
+            transition: background 0.5s ease-in-out;
+        }
+
+        body.dark .container {
+            background: var(--card-dark);
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            background: #f0f4f8;
+            font-size: 16px;
+            outline: none;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(157, 78, 221, 0.4);
+        }
+
+        body.dark input {
+            background: #3b0764;
+            color: var(--text-dark);
+            border-color: #7e22ce;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(157, 78, 221, 0.5);
+        }
+
+        .link {
+            margin-top: 15px;
+            display: block;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .toggle {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .toggle:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        body.dark footer {
+            color: #cbd5e1;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <button class="toggle" onclick="toggleMode()">🌙 Dark Mode</button>
+    <div class="container">
+        <h1>Welcome Back 👋</h1>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Username" required><br>
+            <input type="password" name="password" placeholder="Password" required><br>
+            <button type="submit">Login</button>
+        </form>
+        <a href="/register/" class="link">Don't have an account? Register</a>
+        <p><a href="{% url 'reset_password' %}">Forgot your password?</a></p>
+        
+    </div>
+
+    <script>
+        function toggleMode() {
+            const body = document.body;
+            body.classList.toggle('dark');
+            const btn = document.querySelector('.toggle');
+            btn.textContent = body.classList.contains('dark') ? '☀️ Light Mode' : '🌙 Dark Mode';
+        }
+    </script>
+</body>
+</html>
